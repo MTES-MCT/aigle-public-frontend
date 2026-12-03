@@ -4,7 +4,7 @@ import { fr } from '@codegouvfr/react-dsfr';
 import { Banner, BannerButtons, ContactButton, ExternalButton, Picture, Section } from '../../components/Blocks';
 import Layout from '../../components/Layout';
 import { CONTACT_EMAIL } from '../../constants/contact';
-import { BETA_GOUV_URL } from '../../constants/content';
+import { BETA_GOUV_AIGLE_URL, BETA_GOUV_URL, MAGALI_EMAIL } from '../../constants/content';
 import { ILLUSTRATIONS, IMAGES } from '../../constants/images';
 import { ROUTES_MAP } from '../../constants/routes';
 import classes from '../shared.module.scss';
@@ -28,7 +28,7 @@ const Component: React.FC = () => {
                 <div className={fr.cx('fr-grid-row', 'fr-grid-row--gutters', 'fr-grid-row--middle')}>
                     <div className={fr.cx('fr-col-12', 'fr-col-md-7')}>
                         <h2>Aigle, service public à destination des collectivités &amp; services de l’État</h2>
-                        <p>Aigle est une start-up d’État portée par la Fabrique Numérique de l’Écologie (MTE).</p>
+                        <p>Aigle est une start-up d’État portée par la Fabrique Numérique de l’Écologie.</p>
                         <p>
                             Ce service numérique est soutenu par la Direction départementale des territoires et de la
                             mer de l’Hérault, la Direction générale de l’aménagement, du logement et de la nature et la
@@ -67,7 +67,7 @@ const Component: React.FC = () => {
                         <p>
                             Après une expérimentation réussie,{' '}
                             <strong>
-                                la plateforme Aigle est aujourd’hui déployée sur 56 territoires en France métropolitaine
+                                130 territoires sont aujourd’hui formés à la plateforme Aigle, en France métropolitaine
                                 et dans les départements d’outre-mer.
                             </strong>
                         </p>
@@ -92,17 +92,32 @@ const Component: React.FC = () => {
                     <strong>Aigle et Lucca</strong>, en mobilisant sa connaissance des besoins des agents et des
                     politiques publiques.
                 </p>
-                <p className={fr.cx('fr-mb-0')}>
+                <p>
                     Elle incarne ainsi une approche de l’innovation publique ancrée dans les métiers : faire de
                     l’expertise opérationnelle un moteur de transformation et mettre l’innovation au service de celles
                     et ceux qui font vivre le service public.
+                </p>
+                <p className={fr.cx('fr-mb-0')}>
+                    <a
+                        className={fr.cx('fr-link', 'fr-icon-mail-line', 'fr-link--icon-left')}
+                        href={`mailto:${MAGALI_EMAIL}?subject=${encodeURIComponent('Demande d’information')}`}
+                    >
+                        Contacter Magali
+                    </a>
                 </p>
             </Section>
 
             {/* Bloc 6 */}
             <Section background="blue" className={classes.centered}>
                 <h2>Contacter l’équipe</h2>
-                <ContactButton label="Contacter l’équipe" />
+                <div className={classes['centered-buttons']}>
+                    <ContactButton label="Effectuer une demande de renseignements" />
+                    <ExternalButton
+                        label="Découvrir notre équipe sur beta.gouv.fr"
+                        href={BETA_GOUV_AIGLE_URL}
+                        priority="secondary"
+                    />
+                </div>
                 <p className={fr.cx('fr-mt-3w', 'fr-mb-0')}>
                     <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                 </p>

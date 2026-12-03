@@ -15,14 +15,14 @@ const Component: React.FC = () => {
                     <h2>Généralités</h2>
                     <p>
                         Le site Aigle ne collecte aucune donnée personnelle sans le consentement explicite de
-                        l&apos;utilisateur.
+                        l’utilisateur.
                     </p>
 
                     <h2>Création des comptes</h2>
                     <p>
                         Les comptes utilisateurs sont créés manuellement dans le cadre de conventions signées avec les
-                        collectivités, ou d&apos;accords avec les services de l&apos;État. Aucune donnée personnelle
-                        n&apos;est utilisée à des fins commerciales.
+                        collectivités, ou d’accords avec les services de l’État. Aucune donnée personnelle n’est
+                        utilisée à des fins commerciales.
                     </p>
                     <p>
                         Conformément au Règlement Général sur la Protection des Données (RGPD), vous pouvez exercer vos

@@ -30,22 +30,34 @@ const PICTO_SIZE = '80px';
 const BENEFITS = [
     {
         pictogram: <MapPicto fontSize={PICTO_SIZE} />,
-        title: 'Gagner du temps sur le repérage',
-        desc: 'Fini les heures sur Google Earth et les visites sur des terrains difficiles d’accès : les installations illégales de votre territoire viennent à vous.',
+        title: 'Gain de temps dans la détection',
+        desc: 'Repérez les installations illégales sur votre territoire sans perdre des heures sur Google Earth ni sur des terrains difficiles d’accès.',
     },
     {
         pictogram: <MapPin fontSize={PICTO_SIZE} />,
-        title: 'Agir là où c’est prioritaire',
+        title: 'Priorisation des interventions',
         desc: 'Concentrez vos moyens sur les zones à risque pour les habitants et l’environnement, et intervenez avant la prescription.',
     },
     {
         pictogram: <DocumentAdd fontSize={PICTO_SIZE} />,
-        title: 'Sécuriser vos procédures',
+        title: (
+            <>
+                Sécurisation
+                <br />
+                des procédures
+            </>
+        ),
         desc: 'Appuyez vos courriers et vos PV sur des preuves aériennes datées, pour des procédures plus solides.',
     },
     {
         pictogram: <Community fontSize={PICTO_SIZE} />,
-        title: 'Prévenir les récidives',
+        title: (
+            <>
+                Prévention
+                <br />
+                des récidives
+            </>
+        ),
         desc: 'Montrez que le territoire est surveillé, rendez compte aux élus et dissuadez les nouvelles installations.',
     },
 ];
@@ -54,7 +66,7 @@ const FEATURES: FeatureItem[] = [
     {
         iconId: 'fr-icon-road-map-line',
         title: 'Détectez les installations illégales',
-        desc: "Grâce à l'utilisation de l'IA sur les images aériennes : constructions, piscines, mobil-homes, caravanes et bateaux.",
+        desc: 'Grâce à l’utilisation de l’IA sur les images aériennes : constructions, piscines, mobil-homes, caravanes et bateaux.',
     },
     {
         iconId: 'fr-icon-filter-line',
@@ -68,7 +80,7 @@ const FEATURES: FeatureItem[] = [
     },
     {
         iconId: 'fr-icon-download-line',
-        title: <MultilineTitle lines={['Exportez les photos aériennes', '& données']} />,
+        title: 'Exportez les photos aériennes & données',
         desc: 'À joindre aux documents administratifs ou à exporter vers votre SIG.',
     },
     {
@@ -79,7 +91,7 @@ const FEATURES: FeatureItem[] = [
     {
         iconId: 'fr-icon-time-line',
         title: 'Suivez l’historique d’une parcelle',
-        desc: "et les statistiques d’évolution du territoire : parcelles concernées, taux d'installations illégales, agents assermentés actifs sur Aigle, taux de remise en état, etc.",
+        desc: 'et les statistiques d’évolution du territoire : parcelles concernées, taux d’installations illégales, agents assermentés actifs sur Aigle, taux de remise en état, etc.',
     },
 ];
 
@@ -133,7 +145,7 @@ const TESTIMONIALS = [
 const FAQ = [
     {
         question: 'Aigle augmente-t-il mon temps de travail ?',
-        answer: 'Aigle vous permet de détecter de nombreuses parcelles sujettes au détournement d’usage des sols, mais vous fait gagner du temps sur les repérages sur Google Earth et sur le terrain. De plus, Aigle est conçu pour faciliter la construction de votre plan de contrôle, et donc de pouvoir prioriser votre intervention suite aux détections.',
+        answer: 'Aigle vous permet de détecter de nombreuses parcelles sujettes au détournement d’usage des sols, mais vous fait gagner du temps sur les repérages sur Google Earth et sur le terrain. De plus, Aigle est conçu pour faciliter la construction de votre plan de contrôle, et donc de prioriser votre intervention à la suite des détections.',
     },
     {
         question: 'Aigle est-il fiable ?',

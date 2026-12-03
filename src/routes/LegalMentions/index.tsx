@@ -27,9 +27,9 @@ const Component: React.FC = () => {
                             <p className="bold">
                                 Ministère de la Transition Écologique et de la Cohésion des Territoires
                             </p>
-                            <p>Direction Générale de l'Aménagement, du Logement et de la Nature (DGALN)</p>
+                            <p>Direction Générale de l’Aménagement, du Logement et de la Nature (DGALN)</p>
                             <p>
-                                Hébergé par : <span className="bold">La Fabrique Numérique de l'Écologie</span>
+                                Hébergé par : <span className="bold">La Fabrique Numérique de l’Écologie</span>
                             </p>
                             <p>Adresse : 92055 La Défense Cedex, France</p>
                         </div>
@@ -49,7 +49,7 @@ const Component: React.FC = () => {
                         <p>Le site est hébergé par :</p>
                         <div className="grouped-paragraphs">
                             <p className="bold">Scaleway - Groupe Iliad</p>
-                            <p>8 rue de la Ville l'Évêque, 75008 Paris, France</p>
+                            <p>8 rue de la Ville l’Évêque, 75008 Paris, France</p>
                             <p>
                                 <a href={HOSTING_URL}>{HOSTING_URL}</a>
                             </p>
@@ -57,11 +57,11 @@ const Component: React.FC = () => {
 
                         <li>Accessibilité</li>
                         <p>
-                            Ce site est non conforme au RGAA (Référentiel Général d'Amélioration de l'Accessibilité).
+                            Ce site est non conforme au RGAA (Référentiel Général d’Amélioration de l’Accessibilité).
                             Des améliorations sont en cours.
                         </p>
                         <div className="grouped-paragraphs">
-                            <p>Pour signaler un problème d'accessibilité :</p>
+                            <p>Pour signaler un problème d’accessibilité :</p>
                             <p>
                                 📧 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                             </p>
@@ -70,13 +70,13 @@ const Component: React.FC = () => {
                         <li>Données personnelles</li>
                         <p>
                             Le site Aigle ne collecte aucune donnée personnelle sans le consentement explicite de
-                            l'utilisateur.
+                            l’utilisateur.
                         </p>
                         <p>
                             Le site Aigle ne collecte aucune donnée personnelle sans le consentement explicite de
-                            l'utilisateur. Les comptes utilisateurs sont créés manuellement dans le cadre de conventions
-                            signées avec les collectivités, ou d'accords avec les services de l'État. Aucune donnée
-                            personnelle n'est utilisée à des fins commerciales.
+                            l’utilisateur. Les comptes utilisateurs sont créés manuellement dans le cadre de conventions
+                            signées avec les collectivités, ou d’accords avec les services de l’État. Aucune donnée
+                            personnelle n’est utilisée à des fins commerciales.
                         </p>
                         <div className="grouped-paragraphs">
                             <p>
@@ -90,19 +90,19 @@ const Component: React.FC = () => {
 
                         <li>Propriété intellectuelle</li>
                         <p>
-                            L'outil Aigle et ses contenus sont protégés par les droits de propriété intellectuelle
-                            détenus par l'État. Toute reproduction ou réutilisation non autorisée est interdite, sauf
+                            L’outil Aigle et ses contenus sont protégés par les droits de propriété intellectuelle
+                            détenus par l’État. Toute reproduction ou réutilisation non autorisée est interdite, sauf
                             mention contraire.
                         </p>
 
-                        <li>Conditions d'utilisation</li>
+                        <li>Conditions d’utilisation</li>
                         <p>
-                            L'utilisation de la plateforme Aigle est réservée aux agents habilités des collectivités
-                            signataires d'une convention de mise à disposition.
+                            L’utilisation de la plateforme Aigle est réservée aux agents habilités des collectivités
+                            signataires d’une convention de mise à disposition.
                         </p>
 
                         <p>
-                            Pour consulter les Conditions Générales d'Utilisation, cliquez{' '}
+                            Pour consulter les Conditions Générales d’Utilisation, cliquez{' '}
                             <a href={getHref('generalUseConditions')}>ici</a>.
                         </p>
                     </ol>

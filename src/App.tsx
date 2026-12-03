@@ -5,6 +5,7 @@ import About from './routes/About';
 import Accessibility from './routes/Accessibility';
 import Collectivities from './routes/Collectivities';
 import ContactForm from './routes/ContactForm';
+import DeploymentKit from './routes/DeploymentKit';
 import GeneralUseConditions from './routes/GeneralConditionsOfUse';
 import Home from './routes/Home';
 import LegalMentions from './routes/LegalMentions';
@@ -20,6 +21,7 @@ const Component: React.FC = () => {
                 <Route element={<StateServices />} path={ROUTES_MAP.stateServices.href} />
                 <Route element={<About />} path={ROUTES_MAP.about.href} />
                 <Route element={<ContactForm />} path={ROUTES_MAP.contact.href} />
+                <Route element={<DeploymentKit />} path={ROUTES_MAP.deploymentKit.href} />
                 <Route element={<GeneralUseConditions />} path={ROUTES_MAP.generalUseConditions.href} />
                 <Route element={<LegalMentions />} path={ROUTES_MAP.legalMentions.href} />
                 <Route element={<Accessibility />} path={ROUTES_MAP.accessibility.href} />

@@ -24,3 +24,11 @@
 .centered {
     text-align: center;
 }
+
+// Boutons centrés côte à côte (empilés sur mobile).
+.centered-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}

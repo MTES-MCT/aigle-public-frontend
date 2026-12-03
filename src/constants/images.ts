@@ -1,7 +1,5 @@
 import type { ImageSources } from '../components/Blocks';
 
-import aigleLuccaPng from '@/assets/visuels/aigle-lucca.png';
-import aigleLuccaWebp from '@/assets/visuels/aigle-lucca.webp';
 import avatarEluPng from '@/assets/visuels/avatar-elu.png';
 import avatarEluePng from '@/assets/visuels/avatar-elue.png';
 import avatarGendarmePng from '@/assets/visuels/avatar-gendarme.png';
@@ -21,8 +19,6 @@ import illustrationCollectivitesSvg from '@/assets/visuels/illustration-collecti
 import illustrationEtatSvg from '@/assets/visuels/illustration-etat.svg';
 import localisationPng from '@/assets/visuels/localisation-titre.png';
 import localisationWebp from '@/assets/visuels/localisation-titre.webp';
-import luccaLogoPng from '@/assets/visuels/lucca-logo.png';
-import luccaLogoWebp from '@/assets/visuels/lucca-logo.webp';
 import mockupsPng from '@/assets/visuels/mockups.png';
 import mockupsWebp from '@/assets/visuels/mockups.webp';
 import partenairesPng from '@/assets/visuels/partenaires.png';
@@ -30,6 +26,9 @@ import partenairesWebp from '@/assets/visuels/partenaires.webp';
 
 export { default as AIGLE_LOGO_SVG } from '@/assets/visuels/aigle-logo.svg';
 export { default as AIGLE_NOM_SVG } from '@/assets/visuels/aigle-nom.svg';
+/** Logos avec nom et baseline (« Détecter & cibler », « Faciliter les procédures »), fond blanc intégré. */
+export { default as AIGLE_NOM_BASELINE_SVG } from '@/assets/visuels/aigle-nom-baseline.svg';
+export { default as LUCCA_NOM_BASELINE_SVG } from '@/assets/visuels/lucca-nom-baseline.svg';
 
 /** Illustrations sans fond des bannières (à droite du titre). */
 export const ILLUSTRATIONS = {
@@ -56,9 +55,7 @@ export const IMAGES = {
     captureFiltres: { webp: captureFiltresWebp, fallback: captureFiltresJpg, width: 1200, height: 475 },
     captureHistorique: { webp: captureHistoriqueWebp, fallback: captureHistoriqueJpg, width: 1200, height: 776 },
     mockups: { webp: mockupsWebp, fallback: mockupsPng, width: 1200, height: 735 },
-    aigleLucca: { webp: aigleLuccaWebp, fallback: aigleLuccaPng, width: 900, height: 900 },
     betagouv: { webp: betagouvWebp, fallback: betagouvPng, width: 600, height: 327 },
     localisation: { webp: localisationWebp, fallback: localisationPng, width: 1078, height: 1100 },
-    luccaLogo: { webp: luccaLogoWebp, fallback: luccaLogoPng, width: 700, height: 204 },
     partenaires: { webp: partenairesWebp, fallback: partenairesPng, width: 800, height: 659 },
 } satisfies Record<string, ImageSources>;

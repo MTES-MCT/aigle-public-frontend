@@ -13,7 +13,7 @@ import clsx from 'clsx';
 import { ContactButton, ExternalButton, MultilineTitle, PictoTiles, Picture, Section } from '../../components/Blocks';
 import Layout from '../../components/Layout';
 import { LUCCA_URL } from '../../constants/content';
-import { IMAGES } from '../../constants/images';
+import { AIGLE_NOM_BASELINE_SVG, IMAGES, LUCCA_NOM_BASELINE_SVG } from '../../constants/images';
 import { getHref } from '../../constants/routes';
 import classes from './index.module.scss';
 
@@ -56,7 +56,7 @@ const WHY_ITEMS = [
     {
         pictogram: <Money fontSize={PICTO_SIZE} />,
         title: 'Coût',
-        desc: 'Une augmentation de la spéculation foncière, et des décisions de justice longues et coûteuses.',
+        desc: 'Des procédures longues et coûteuses et une hausse de la spéculation foncière.',
     },
 ];
 
@@ -81,7 +81,7 @@ const Component: React.FC = () => {
     return (
         <Layout routeId="home">
             {/* Bloc 1 */}
-            <Section>
+            <Section background="blue">
                 <div className={fr.cx('fr-grid-row', 'fr-grid-row--gutters', 'fr-grid-row--middle')}>
                     <div className={fr.cx('fr-col-12', 'fr-col-lg-6')}>
                         <h1>
@@ -107,7 +107,7 @@ const Component: React.FC = () => {
 
             {/* Bloc 2 */}
             <Section>
-                <h2>
+                <h2 className={classes.centered}>
                     <MultilineTitle
                         lines={[
                             'Un service public pour détecter & cibler les installations illégales',
@@ -171,11 +171,22 @@ const Component: React.FC = () => {
                         </p>
                     </div>
                     <div className={clsx(fr.cx('fr-col-12', 'fr-col-md-6'), classes['separated-column'])}>
-                        <Picture
-                            image={IMAGES.aigleLucca}
-                            alt="Logos Aigle, détecter et cibler, et Lucca, faciliter les procédures"
-                            className={classes['aigle-lucca']}
-                        />
+                        <div className={classes['aigle-lucca']}>
+                            <img
+                                src={AIGLE_NOM_BASELINE_SVG}
+                                alt="Aigle, détecter et cibler"
+                                width={986}
+                                height={270}
+                                loading="lazy"
+                            />
+                            <img
+                                src={LUCCA_NOM_BASELINE_SVG}
+                                alt="Lucca, faciliter les procédures"
+                                width={986}
+                                height={270}
+                                loading="lazy"
+                            />
+                        </div>
                     </div>
                 </div>
                 <hr className={fr.cx('fr-mt-6w', 'fr-pb-6w')} />
@@ -228,11 +239,15 @@ const Component: React.FC = () => {
                         <ExternalButton label="Découvrir Lucca" href={LUCCA_URL} priority="secondary" />
                     </div>
                     <div className={fr.cx('fr-col-12', 'fr-col-md-5')}>
-                        <Picture
-                            image={IMAGES.luccaLogo}
-                            alt="Lucca, faciliter les procédures"
-                            className={classes['logo-card']}
-                        />
+                        <div className={classes['logo-card']}>
+                            <img
+                                src={LUCCA_NOM_BASELINE_SVG}
+                                alt="Lucca, faciliter les procédures"
+                                width={986}
+                                height={270}
+                                loading="lazy"
+                            />
+                        </div>
                     </div>
                 </div>
             </Section>

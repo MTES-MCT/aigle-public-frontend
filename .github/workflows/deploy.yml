@@ -37,6 +37,17 @@ jobs:
                   cache: 'npm'
             - name: Install dependencies
               run: npm ci
+            - name: Create env file
+              # The other VITE_ variables fall back to the prod URLs in src/constants/urls.ts.
+              # Without this one the deployment kit form still shows its success message but notifies no one.
+              env:
+                  VITE_BREVO_DEPLOYMENT_KIT_FORM_URL: ${{ secrets.VITE_BREVO_DEPLOYMENT_KIT_FORM_URL }}
+              run: |
+                  if [ -z "$VITE_BREVO_DEPLOYMENT_KIT_FORM_URL" ]; then
+                      echo "::error::Missing secret VITE_BREVO_DEPLOYMENT_KIT_FORM_URL in the 'github-pages' environment"
+                      exit 1
+                  fi
+                  echo "VITE_BREVO_DEPLOYMENT_KIT_FORM_URL=$VITE_BREVO_DEPLOYMENT_KIT_FORM_URL" > .env
             - name: Build
               run: npm run build
             - name: Setup Pages

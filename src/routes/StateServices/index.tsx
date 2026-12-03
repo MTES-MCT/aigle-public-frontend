@@ -10,7 +10,7 @@ import {
     BannerButtons,
     ContactButton,
     ContactFooterBlock,
-    DownloadButton,
+    DeploymentKitButton,
     Faq,
     FeatureItem,
     FeatureShowcase,
@@ -23,7 +23,7 @@ import {
 } from '../../components/Blocks';
 import Layout from '../../components/Layout';
 import { AIGLE_NOM_SVG, AVATARS, ILLUSTRATIONS, IMAGES } from '../../constants/images';
-import { ROUTES_MAP } from '../../constants/routes';
+import { getHref, ROUTES_MAP } from '../../constants/routes';
 import classes from '../shared.module.scss';
 
 const PICTO_SIZE = '80px';
@@ -87,7 +87,7 @@ const FEATURES: FeatureItem[] = [
 const STEPS = [
     {
         title: 'Cadrage & engagement',
-        desc: 'Un premier échange avec notre équipe permet de faire le point : problématiques du territoire, actions déjà menées, communes mobilisées. Vous nommez ensuite un référent projet et choisissez 3 à 5 collectivités test. Le préfet signe une lettre d’engagement adressée à la DGALN.',
+        desc: 'Un premier échange avec notre équipe permet de faire le point : problématiques du territoire, actions déjà menées, communes mobilisées. Vous nommez ensuite un référent projet et choisissez 3 à 5 collectivités pilotes. Le préfet signe une lettre d’engagement adressée à la DGALN.',
     },
     {
         title: 'Préparation du territoire (1 mois)',
@@ -95,11 +95,11 @@ const STEPS = [
     },
     {
         title: 'Formation (1 mois)',
-        desc: '1h30 pour les référents DDT(M) : navigation, zones à enjeux, qualification d’une détection, pilotage départemental. Puis formation des collectivités test, co-animée avec notre équipe.',
+        desc: '1h30 pour les référents DDT(M) : navigation, zones à enjeux, qualification d’une détection, pilotage départemental. Puis formation des collectivités pilotes, co-animée avec notre équipe.',
     },
     {
         title: 'Expérimentation (3 mois)',
-        desc: 'Les collectivités test transforment les détections en actions : contrôles, courriers, PV. Un point mensuel, puis un bilan Go / No-Go, décident de l’ouverture au reste du territoire.',
+        desc: 'Les collectivités pilotes transforment les détections en actions : contrôles, courriers, PV. Un point mensuel, puis un bilan Go / No-Go, décident de l’ouverture au reste du territoire.',
     },
     {
         title: 'Ouverture par vagues (M5 → M12)',
@@ -111,7 +111,7 @@ const STEPS = [
     },
 ];
 
-const DEPLOYMENT_KIT_URL = `${import.meta.env.BASE_URL}documents/kit-deploiement-aigle-lucca-ddtm.pdf`;
+const ELIGIBILITY_QUESTIONNAIRE_URL = 'https://ring-april-4ec.notion.site/20aeabbb79c544d9b810c7b4ecb7b963';
 
 const TESTIMONIALS = [
     {
@@ -142,8 +142,27 @@ const FAQ = [
         answer: 'Nous formons d’abord vos référents, puis vous lancez quelques communes pilotes déjà engagées. Leurs retours permettent d’ajuster l’organisation avant d’élargir, sans saturer vos équipes.',
     },
     {
-        question: 'Quelles communes accompagner en priorité ?',
-        answer: 'Celles qui réunissent trois conditions : une équipe disponible et formée à la police de l’urbanisme, des installations illégales déjà identifiées localement, et le soutien du maire. Un questionnaire de maturité vous aide à les choisir.',
+        question: 'Quelles communes prioriser dans le déploiement d’Aigle ?',
+        answer: (
+            <>
+                Celles qui réunissent trois conditions : une équipe disponible et formée à la police de l’urbanisme, des
+                installations illégales déjà identifiées localement, et le soutien du maire. Nos équipes vous
+                accompagnent dans ces réflexions. Pour en savoir plus sur le déploiement, téléchargez notre{' '}
+                <a href={getHref('deploymentKit')}>
+                    <strong>kit de déploiement</strong>
+                </a>{' '}
+                accessible en bas de page, ou accédez au{' '}
+                <a
+                    href={ELIGIBILITY_QUESTIONNAIRE_URL}
+                    target="_blank"
+                    rel="noopener"
+                    title="Questionnaire d’éligibilité – Déploiement d’Aigle & Lucca – nouvelle fenêtre"
+                >
+                    <strong>Questionnaire d’éligibilité – Déploiement d’Aigle &amp; Lucca</strong>
+                </a>
+                .
+            </>
+        ),
     },
     {
         question: 'Comment les communes rejoignent-elles Aigle ?',
@@ -249,11 +268,7 @@ const Component: React.FC = () => {
                 <h2>Déployer Aigle dans votre département, étape par étape</h2>
                 <StepsAccordion items={STEPS} />
                 <div className={classes['centered-cta']}>
-                    <DownloadButton
-                        label="En savoir plus : télécharger le kit de déploiement"
-                        detail="PDF, 2,6 Mo"
-                        href={DEPLOYMENT_KIT_URL}
-                    />
+                    <DeploymentKitButton label="En savoir plus : télécharger le kit de déploiement" />
                 </div>
             </Section>
 
@@ -270,12 +285,8 @@ const Component: React.FC = () => {
 
             {/* Bloc 11 */}
             <Section background="blue">
-                <h2 className={fr.cx('fr-h3')}>Découvrir notre kit pour déployer Lucca dans votre département</h2>
-                <DownloadButton
-                    label="Télécharger le kit de déploiement"
-                    detail="PDF, 2,6 Mo"
-                    href={DEPLOYMENT_KIT_URL}
-                />
+                <h2 className={fr.cx('fr-h3')}>Découvrir notre kit pour déployer Aigle dans votre département</h2>
+                <DeploymentKitButton label="Télécharger le kit de déploiement" />
             </Section>
 
             {/* Bloc 12 */}

@@ -9,22 +9,36 @@
 }
 
 .aigle-lucca {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
     max-width: 26rem;
     margin: 0 auto;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
 }
 
 .territory {
     color: var(--text-title-blue-france);
 }
 
-// Logo sur fond blanc fixe : l’image est un PNG à fond transparent conçu pour un fond clair.
+// Logo sur fond blanc fixe : le SVG intègre un fond blanc, on garde la carte blanche autour (mode sombre compris).
 .logo-card {
     display: block;
     max-width: 26rem;
     margin: 0 auto;
     padding: 1.5rem;
-    background-color: var(--background-default-grey);
+    background-color: #fff;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
 }
 
 .tile {

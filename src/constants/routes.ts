@@ -44,6 +44,11 @@ export const ROUTES_MAP = {
         navTitle: 'Contact',
         displayedInHeader: true,
     },
+    deploymentKit: {
+        href: '/kit-de-deploiement',
+        title: 'Téléchargez le Kit de déploiement',
+        displayedInHeader: false,
+    },
     generalUseConditions: {
         href: '/cgu',
         title: 'Conditions générales d’utilisation',
@@ -72,3 +77,9 @@ export const getHref = (routeId: RouteId) => `/#${ROUTES_MAP[routeId].href}`;
 
 /** Page de contact (formulaire Brevo), avec le motif « demande de démo » présélectionné dans l’adresse. */
 export const CONTACT_HREF = `${getHref('contact')}?reason=DEMO`;
+
+/** Kit de déploiement : téléchargeable après le formulaire de la page « Téléchargez le Kit de déploiement ». */
+export const DEPLOYMENT_KIT_FILE = {
+    url: `${import.meta.env.BASE_URL}documents/kit-deploiement-aigle-lucca.pdf`,
+    detail: 'PDF, 260 Ko',
+};

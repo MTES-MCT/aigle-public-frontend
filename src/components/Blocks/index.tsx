@@ -191,7 +191,7 @@ export const FeatureShowcase: React.FC<{ rows: FeatureRow[] }> = ({ rows }) => (
 
 export const KeyFigures: React.FC<{ showDistribution?: boolean }> = ({ showDistribution }) => (
     <>
-        <h2>56 territoires utilisent Aigle chaque mois. Et le vôtre ?</h2>
+        <h2>130 territoires sont déjà formés à Aigle. Et le vôtre ?</h2>
         {showDistribution && <UsersDistribution />}
         <ul className={clsx(fr.cx('fr-grid-row', 'fr-grid-row--gutters'), classes['raw-list'])}>
             {KEY_FIGURES.map(({ value, label, source }) => (
@@ -212,7 +212,7 @@ const UsersDistribution: React.FC = () => (
         <p className={fr.cx('fr-text--lg', 'fr-text--bold', 'fr-mb-2w')}>Répartition des utilisateurs d’Aigle</p>
         <div className={classes['distribution-bar']} role="img" aria-label="88 % de collectivités, 12 % de DDT(M)">
             <div className={classes['distribution-collectivities']} style={{ width: '88%' }} aria-hidden="true">
-                88 % collectivités
+                88 %
             </div>
             <div className={classes['distribution-ddt']} style={{ width: '12%' }} aria-hidden="true">
                 12 %
@@ -301,7 +301,7 @@ export const Testimonials: React.FC<{ items: Testimonial[] }> = ({ items }) => (
 
 export interface FaqItem {
     question: string;
-    answer: string;
+    answer: ReactNode;
 }
 
 export const Faq: React.FC<{ title: string; items: FaqItem[] }> = ({ title, items }) => (
@@ -342,6 +342,13 @@ export const ExternalButton: React.FC<{ label: string; href: string; priority?: 
         priority={priority}
         linkProps={{ href, target: '_blank', rel: 'noopener', title: `${label} – nouvelle fenêtre` }}
     >
+        {label}
+    </Button>
+);
+
+/** Lien vers la page du formulaire « Kit de déploiement » (le PDF y est téléchargeable après envoi). */
+export const DeploymentKitButton: React.FC<{ label: string }> = ({ label }) => (
+    <Button iconId="fr-icon-download-line" iconPosition="right" linkProps={{ href: getHref('deploymentKit') }}>
         {label}
     </Button>
 );

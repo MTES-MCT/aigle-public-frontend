@@ -15,3 +15,6 @@ export const KEY_FIGURES = [
 
 export const LUCCA_URL = 'https://lucca.beta.gouv.fr/';
 export const BETA_GOUV_URL = 'https://beta.gouv.fr/';
+/** Fiche de la start-up Aigle sur beta.gouv.fr (équipe complète). */
+export const BETA_GOUV_AIGLE_URL = 'https://beta.gouv.fr/startups/aigle.html';
+export const MAGALI_EMAIL = 'magali.migeon@beta.gouv.fr';
