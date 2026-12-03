@@ -6,6 +6,7 @@ import { Breadcrumb } from '@codegouvfr/react-dsfr/Breadcrumb';
 import { Button } from '@codegouvfr/react-dsfr/Button';
 import { Checkbox } from '@codegouvfr/react-dsfr/Checkbox';
 import { Input } from '@codegouvfr/react-dsfr/Input';
+import { Select } from '@codegouvfr/react-dsfr/Select';
 import { isEmail, useForm } from '@mantine/form';
 import { DownloadButton } from '../../components/Blocks';
 import Layout from '../../components/Layout';
@@ -16,6 +17,7 @@ interface FormValues {
     lastName: string;
     firstName: string;
     organization: string;
+    administrationType: string;
     email: string;
     consent: boolean;
 }
@@ -24,15 +26,25 @@ type Contact = Omit<FormValues, 'consent'>;
 
 const MAX_LENGTH = 200;
 
+/** Valeurs de la liste « Votre administration » du formulaire Brevo : elles doivent rester identiques à celles de Brevo. */
+const ADMINISTRATION_TYPES = [
+    { value: 'ddt_m', label: 'DDT-M' },
+    { value: 'collectivite_territoriale', label: 'Collectivité territoriale' },
+    { value: 'communaute_de_communes', label: 'Communauté de communes' },
+    { value: 'communaute_d_agglomeration', label: 'Communauté d’agglomération' },
+    { value: 'communaute_urbaine', label: 'Communauté urbaine' },
+    { value: 'metropole', label: 'Métropole' },
+    { value: 'autre', label: 'Autre' },
+];
+
 const required = (message: string) => (value: string) => (value.trim() ? null : message);
 
 /**
- * Transmet la demande au formulaire Brevo dédié (champs NOM, PRENOM, COMPANY:name et EMAIL, tous obligatoires
- * côté Brevo) : Brevo enregistre le contact
- * et envoie la notification à l’équipe. La réponse de Brevo est opaque (requête cross-origin « no-cors ») :
- * seule une erreur réseau est détectable.
+ * Envoie la demande au formulaire Brevo dédié comme le fait son propre script (`?isAjax=1`, réponse JSON) :
+ * Brevo enregistre le contact et notifie l’équipe. Tous ses champs sont obligatoires : une demande incomplète
+ * est ignorée par Brevo, qui répond pourtant `{"success": true}`.
  */
-const submitToBrevo = async ({ lastName, firstName, organization, email }: Contact) => {
+const submitToBrevo = async ({ lastName, firstName, organization, administrationType, email }: Contact) => {
     if (!BREVO_DEPLOYMENT_KIT_FORM_URL) {
         console.warn('VITE_BREVO_DEPLOYMENT_KIT_FORM_URL non configurée : aucune notification envoyée.');
         return;
@@ -41,10 +53,15 @@ const submitToBrevo = async ({ lastName, firstName, organization, email }: Conta
     body.append('NOM', lastName);
     body.append('PRENOM', firstName);
     body.append('COMPANY:name', organization);
+    body.append('COMPANY:type_d_administration__nouveau', administrationType);
     body.append('EMAIL', email);
     body.append('email_address_check', '');
     body.append('locale', 'fr');
-    await fetch(BREVO_DEPLOYMENT_KIT_FORM_URL, { method: 'POST', mode: 'no-cors', body });
+    const response = await fetch(`${BREVO_DEPLOYMENT_KIT_FORM_URL}?isAjax=1`, { method: 'POST', body });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+        throw new Error(`Brevo a refusé la demande : ${JSON.stringify(result)}`);
+    }
 };
 
 const Component: React.FC = () => {
@@ -53,17 +70,25 @@ const Component: React.FC = () => {
     const [error, setError] = useState(false);
 
     const form = useForm<FormValues>({
-        initialValues: { lastName: '', firstName: '', organization: '', email: '', consent: false },
+        initialValues: {
+            lastName: '',
+            firstName: '',
+            organization: '',
+            administrationType: '',
+            email: '',
+            consent: false,
+        },
         validate: {
             lastName: required('Veuillez renseigner votre nom'),
             firstName: required('Veuillez renseigner votre prénom'),
             organization: required('Veuillez renseigner votre structure'),
+            administrationType: required('Veuillez choisir votre administration'),
             email: isEmail('Veuillez renseigner une adresse e-mail valide'),
             consent: (value) => (value ? null : 'Veuillez accepter le traitement de vos données personnelles'),
         },
     });
 
-    const handleSubmit = async ({ lastName, firstName, organization, email }: FormValues) => {
+    const handleSubmit = async ({ lastName, firstName, organization, administrationType, email }: FormValues) => {
         setLoading(true);
         setError(false);
         try {
@@ -71,10 +96,12 @@ const Component: React.FC = () => {
                 lastName: lastName.trim(),
                 firstName: firstName.trim(),
                 organization: organization.trim(),
+                administrationType,
                 email: email.trim(),
             });
             setSuccess(true);
-        } catch {
+        } catch (e) {
+            console.error(e);
             setError(true);
         } finally {
             setLoading(false);
@@ -130,7 +157,7 @@ const Component: React.FC = () => {
                             <Alert
                                 severity="error"
                                 title="L’envoi du formulaire a échoué"
-                                description="Vérifiez votre connexion internet puis réessayez."
+                                description="Vérifiez votre connexion internet puis réessayez. Si le problème persiste, contactez-nous."
                                 className={fr.cx('fr-mb-3w')}
                             />
                         )}
@@ -168,6 +195,21 @@ const Component: React.FC = () => {
                                 ...form.getInputProps('organization'),
                             }}
                         />
+                        <Select
+                            label="Votre administration"
+                            state={form.errors.administrationType ? 'error' : 'default'}
+                            stateRelatedMessage={form.errors.administrationType}
+                            nativeSelectProps={{ required: true, ...form.getInputProps('administrationType') }}
+                        >
+                            <option value="" disabled hidden>
+                                Sélectionnez une option
+                            </option>
+                            {ADMINISTRATION_TYPES.map(({ value, label }) => (
+                                <option key={value} value={value}>
+                                    {label}
+                                </option>
+                            ))}
+                        </Select>
                         <Input
                             label="Votre adresse mail"
                             hintText="Format attendu : nom@domaine.fr"
