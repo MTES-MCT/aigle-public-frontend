@@ -102,7 +102,7 @@ const STEPS = [
         desc: 'Les collectivités pilotes transforment les détections en actions : contrôles, courriers, PV. Un point mensuel, puis un bilan Go / No-Go, décident de l’ouverture au reste du territoire.',
     },
     {
-        title: 'Ouverture par vagues (M5 → M12)',
+        title: 'Ouverture par vagues (entre 5 mois et 1 an)',
         desc: 'Un questionnaire d’éligibilité vous aide à repérer les collectivités prêtes à rejoindre Aigle. Elles arrivent en 2 à 3 vagues. Votre DDT(M) prend progressivement la main sur les formations.',
     },
     {
